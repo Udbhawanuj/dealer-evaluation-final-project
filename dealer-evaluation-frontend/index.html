@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dealer Evaluation</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 16px; background:#f6f7fb; }
+    .card { background:white; border-radius:12px; padding:24px; box-shadow:0 8px 25px rgba(0,0,0,.08); }
+    select, button { padding:12px; margin:8px 0; font-size:16px; }
+    table { width:100%; border-collapse:collapse; margin-top:20px; }
+    th, td { padding:12px; border-bottom:1px solid #ddd; text-align:left; }
+    .best { font-weight:bold; color:green; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Dealer Evaluation</h1>
+    <p>Select a product to view dealers and prices.</p>
+    <select id="productSelect"><option>Loading products...</option></select>
+    <button onclick="loadPrices()">View Dealers</button>
+    <div id="result"></div>
+  </div>
+
+<script>
+const PRODUCT_API = "REPLACE_WITH_PRODUCT_DETAILS_URL";
+const PRICING_API = "REPLACE_WITH_DEALER_PRICING_URL";
+
+async function loadProducts() {
+  const response = await fetch(`${PRODUCT_API}/products`);
+  const products = await response.json();
+  const select = document.getElementById("productSelect");
+  select.innerHTML = products.map(
+    p => `<option value="${p.id}">${p.name}</option>`
+  ).join("");
+}
+
+async function loadPrices() {
+  const productId = document.getElementById("productSelect").value;
+  const response = await fetch(`${PRICING_API}/prices/${productId}`);
+  const dealers = await response.json();
+
+  if (!dealers.length) {
+    document.getElementById("result").innerHTML = "<p>No dealers found.</p>";
+    return;
+  }
+
+  const bestPrice = Math.min(...dealers.map(d => d.price));
+  document.getElementById("result").innerHTML = `
+    <table>
+      <thead><tr><th>Dealer</th><th>Price</th></tr></thead>
+      <tbody>
+        ${dealers.map(d => `
+          <tr class="${d.price === bestPrice ? "best" : ""}">
+            <td>${d.dealer}${d.price === bestPrice ? " (Best Price)" : ""}</td>
+            <td>₹${d.price.toLocaleString("en-IN")}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>`;
+}
+
+loadProducts().catch(() => {
+  document.getElementById("result").innerHTML =
+    "<p>Update the API URLs in index.html after deployment.</p>";
+});
+</script>
+</body>
+</html>

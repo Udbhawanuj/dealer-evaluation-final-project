@@ -1,0 +1,41 @@
+FINAL PROJECT DEPLOYMENT GUIDE
+
+Important:
+Do not submit a fabricated screenshot. Deploy each service and capture the real IBM Code Engine deployment screen.
+
+1. Open IBM Cloud Code Engine.
+2. Create or select a project.
+3. Create an application from source code or container image.
+4. Deploy folders separately:
+   - product-details
+   - dealer-pricing
+   - dealer-evaluation-frontend
+
+Suggested application names:
+   product-details
+   dealer-pricing
+   dealer-evaluation
+
+Product Details test URLs:
+   <PRODUCT_URL>/
+   <PRODUCT_URL>/products
+
+Dealer Pricing test URL:
+   <PRICING_URL>/prices/1
+
+Before deploying the frontend:
+Open dealer-evaluation-frontend/index.html and replace:
+   REPLACE_WITH_PRODUCT_DETAILS_URL
+   REPLACE_WITH_DEALER_PRICING_URL
+with the deployed service URLs, without a trailing slash.
+
+Screenshots:
+Q1 product_details_deploy.png
+Q2 dealer_pricing_deploy.png
+Q3 dealer_evaluation_clone.png
+Q4 dealer_evaluation_code.png
+Q5 dealer_evaluation_deploy.png
+Q6 homepage.png
+Q7 selected_dealers.png
+Q8 selected_dealer_price.png
+Q9 all_dealers_prices.png
